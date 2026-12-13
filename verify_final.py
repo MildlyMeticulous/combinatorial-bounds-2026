@@ -6,6 +6,7 @@ from collections import Counter
 import json
 
 from sr_cg_counterexample.rounding import verify_rounding
+from spherical_codes.verify import verify_all as verify_spherical_codes
 
 ROOT = Path(__file__).resolve().parent
 
@@ -140,3 +141,4 @@ if __name__ == "__main__":
     covering()
     permutations()
     verify_rounding()
+    verify_spherical_codes()

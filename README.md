@@ -1,13 +1,15 @@
-# Constructive bounds for two finite codes
+# Exact constructions and bounds
 
-Explicit witnesses improve two published bounds. The verifier proves existence. Optimality and priority remain open.
+The repository contains two finite codes, three spherical packings and a conjugate-gradient counterexample. The code bounds are constructive. The comparisons use the cited benchmarks and do not establish global optimality or priority.
 
-| Quantity | Published benchmark | Bound proved here |
+| Quantity | Reference | Verified result |
 | --- | ---: | ---: |
 | Maximum permutation code size $M(13,5)$ | ≥ 10,454,400 [1] | **≥ 10,834,560** |
 | Minimum asymmetric covering size $D(10,3)$ | ≤ 31 [2] | **≤ 30** |
-
-A separate exact calculation concerns loss of positive curvature in conjugate gradients under stochastic rounding.
+| CG probability of nonpositive first curvature | 0 in exact arithmetic | **7/16 independent, 1/4 minimum over couplings** |
+| Spherical code, 88 points in 10 dimensions | 0.318769543536 [3] | **≤ 0.318729772526** |
+| Spherical code, 69 points in 9 dimensions | 0.322775636158 [3] | **≤ 0.322766827889** |
+| Spherical code, 80 points in 9 dimensions | 0.332666801714 [3] | **≤ 0.332664978076** |
 
 ## Reproduce
 
@@ -17,7 +19,7 @@ Run from the repository root with Python 3.10 or later. All checks use the stand
 python3 verify_final.py
 ~~~
 
-Exit status 0 means all three checks passed. The [verifier](verify_final.py) reconstructs the group, enumerates the covering and evaluates the rounding model with rational arithmetic.
+Exit status 0 means all checks passed. The [verifier](verify_final.py) reconstructs the group, enumerates the covering evaluates the rounding model with rational arithmetic and checks both representations of each spherical code.
 
 ## Permutation code
 
@@ -49,7 +51,12 @@ With independent rounding, the computed denominator is zero with probability $6/
 
 A positive denominator requires both the first component to round to $1+u$ and the second to round to $-1$. Each event has probability $3/4$. Their intersection has probability at most $3/4$, attained by making the events coincide. Thus the minimum probability of nonpositive curvature over all couplings with these marginals is $1/4$. The [exact calculation](sr_cg_counterexample/rounding.py) checks both the independent distribution and an attaining coupling.
 
+## Spherical codes
+
+For unit vectors, the largest inner product over distinct pairs is the cosine of the minimum angle. Smaller values give greater separation. The [packing certificates](spherical_codes/) refine configurations by Vadim Borisov listed on 13 December 2026. Each reported upper bound holds for both the normalised integer witness and the re-normalised decimal CSV.
+
 ## References
 
 1. S. Bereg, A. Levy and I. H. Sudborough. [*Constructing Permutation Arrays from Groups*, Table 1](https://arxiv.org/html/1511.04494v3#S4.T1). arXiv:1511.04494, 2015, revised 2016.
 2. P. R. J. Östergård and E. Seuranen. [*Constructing Asymmetric Covering Codes by Tabu Search*](https://combinatorialpress.com/article/jcmcc/Volume%20051/vol-051-paper%2011.pdf). Journal of Combinatorial Mathematics and Combinatorial Computing **51** (2004), 165–173. [Seuranen’s code archive](https://www.esaseuranen.fi/papers/acc/), entry N10Q2R3_31.
+3. Henry Cohn. [*Table of spherical codes*](https://dspace.mit.edu/handle/1721.1/153543). MIT DSpace. [Live table](https://spherical-codes.org/), consulted 13 December 2026.
